@@ -1,0 +1,5 @@
+# Central JUCEPI — Python 3.11 ou superior, SQLite 3.24 ou superior.
+# Apenas a demonstração e as ferramentas PostgreSQL usam estes pacotes.
+Flask==3.1.3
+psycopg[binary]==3.3.10
+gunicorn==26.2.0 ; platform_system != "Windows"

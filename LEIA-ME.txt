@@ -1,0 +1,62 @@
+CENTRAL JUCEPI | ETAPA 18
+Para a demonstração online separada, consulte GUIA_HOSPEDAGEM.md.
+Demonstração local para Windows com Python 3.11 ou superior. Não requer pip.
+
+1. Extraia o ZIP para uma pasta local gravável, fora de pastas públicas e sincronizadas.
+2. Dê dois cliques em Iniciar.bat. Mantenha a janela aberta. Se necessário, abra http://127.0.0.1:5086/ no navegador. Não abra central.html diretamente.
+3. Na primeira execução, crie a conta de administrador. Use letras sem acentos, números, ponto, hífen ou sublinhado no usuário e uma senha exclusiva de 10 a 128 caracteres. Não há recuperação automática.
+4. Em Administração, cadastre um servidor. Publique um aviso e confira a confirmação. Saia e entre como servidor ou use uma janela privativa separada. A lista de notificações é atualizada a cada minuto com a página visível. Para outras mudanças no catálogo, atualize a página.
+5. Demonstre a pesquisa, os favoritos, o histórico e o botão Apresentar. Saia da conta e use Ctrl+C na janela do servidor para encerrar.
+
+Use Menu para recolher ou expandir a navegação. Início exibe o painel pessoal e Sistemas abre a busca no catálogo. O avatar e a saudação usam o nome completo quando disponível. O horário segue o fuso do Piauí.
+
+ATUALIZAÇÃO PARA A ETAPA 12
+Consulte README.md, GUIA_DE_INSTALACAO.md e POLITICA_DE_BACKUP.md antes de atualizar. Mantenha central.js, central.css, validacao.py e backups.py junto dos demais arquivos. O comando Iniciar.bat --check verifica a instalação sem abrir o banco. As cópias completas manuais e automáticas ficam em Administração. A rotina automática inicia desativada.
+Salve os formulários, encerre o servidor anterior com Ctrl+C, execute Iniciar.bat e atualize as abas abertas. Antes de atualizar um banco existente, o servidor cria uma cópia SQLite em %LOCALAPPDATA%\CentralJUCEPI\backups em uma subpasta específica da instalação e verifica a integridade da cópia. Em ambientes sem LOCALAPPDATA, usa a pasta backups ao lado do banco. Proteja essa pasta como o próprio banco. O backup contém dados pessoais e sessões. Não o compartilhe nem o publique.
+
+MEU PERFIL
+Cada pessoa pode editar nome completo, e-mail, tema e senha. A mudança de senha exige a atual e encerra todas as sessões da conta. O nome de usuário é fixo. O último acesso corresponde ao login bem-sucedido mais recente. Datas anteriores sem registro ficam como “Não registrado”. O e-mail tem validação de formato, sem confirmação de domínio ou de titularidade.
+
+USUÁRIOS E SETORES
+Administradores podem cadastrar e editar contas, alterar o tipo de acesso e a situação, redefinir senhas de outras pessoas e organizar os setores por ordem numérica. Os dez setores iniciais são sugestões editáveis, sem confirmação de estrutura oficial. A redefinição de senha, a mudança de nível de acesso e a desativação invalidam as sessões da conta. A sessão expira em oito horas. É necessário manter ao menos um administrador ativo.
+
+Gestores acessam Meu setor com nomes, cargos e indicadores da equipe ativa de seu próprio setor. Servidores e gestores mantêm os recursos pessoais e o catálogo.
+
+AGENDA INSTITUCIONAL
+Mantenha agenda.py junto de app.py. Use Agenda Institucional no menu lateral. Selecione um dia para abrir a visão diária ou use as setas e Hoje. A Lista mostra o mês em foco. No início, a Central exibe os eventos de hoje e os cinco seguintes a partir de amanhã. Os comunicados classificados como Evento continuam disponíveis pelo botão abaixo do calendário. Eles não são convertidos em compromissos ou feriados.
+
+Toda conta pode criar compromissos pessoais privados. Administradores gerenciam eventos institucionais e de qualquer setor. Gestores gerenciam somente os eventos do seu setor, além dos próprios compromissos pessoais. Um evento institucional fica visível a todos. Em eventos setoriais sem participantes selecionados, todos do setor têm acesso. Com seleção, têm acesso os participantes do setor, seus gestores e administradores. Nomes digitados em Outros participantes são apenas informativos.
+
+Use o horário de Fortaleza. No Windows sem a base de fusos IANA, a agenda usa UTC-3 para o período suportado a partir de 2003. A consulta de lembretes ocorre a cada minuto com a página visível e conectada. Ao retornar antes do início, somente o lembrete vencido mais recente será recuperado. Não há envio por e-mail nem alerta em segundo plano. Os lembretes deixam o sino ao fim do evento.
+
+Exportar ICS e Imprimir usam o período e os filtros atuais. Também é possível exportar um único evento pelos detalhes. O ICS inclui dados dos participantes, observações e links. Compartilhe somente com pessoas autorizadas. Os horários do arquivo usam UTC. A agenda é preservada no backup completo SQLite e fica fora da importação e exportação JSON do catálogo.
+
+INDICADORES GERENCIAIS
+Mantenha indicadores.py, indicadores.js e indicadores.css junto de app.py. A coleta começa com a inicialização da Etapa 11. Atualize as abas abertas. O histórico pessoal de até 100 itens continua independente. Não há importação de cliques anteriores.
+
+Administradores podem filtrar todos os setores. Gestores têm acesso apenas aos dados de seu setor. O catálogo e os comunicados são compartilhados. A situação das contas e a distribuição dos sistemas refletem o cadastro atual. Os eventos consideram o intervalo selecionado e o setor responsável, excluindo compromissos pessoais. A publicação dos comunicados considera a data de publicação e avisos ainda cadastrados.
+
+O registro gerencial guarda o identificador do sistema, o setor no momento do clique e o horário do servidor. Não confirma a abertura do destino. Alterar nome ou endereço preserva o identificador. O ranking usa a classificação mais recente do sistema e indica sistemas removidos. Backups antigos sem identificadores tentam associar os sistemas pelo endereço no catálogo atual. O backup SQLite preserva os dados gerenciais. O JSON do catálogo não contém as métricas.
+
+As janelas de hoje, 7 e 30 dias terminam no dia atual em Fortaleza. O período escolhido determina as séries, o ranking e os cliques do período. A variação compara o intervalo anterior de mesma duração em dias. “Sem base” indica que a coleta ainda não cobria todo o período anterior. “Novo” indica que não houve clique no período anterior.
+
+Os gráficos SVG são locais. Use o ponteiro ou Tab para consultar os valores. Cada gráfico tem dados em tabela e exportação PNG quando houver dados. O painel oferece CSV, Excel, PDF e impressão. O modo Apresentar oculta os controles. Use Esc para sair. Caso o navegador bloqueie a tela cheia automática, use F11.
+
+Para executar os testes locais sem usar o banco da Central, use py -3 -B -m unittest discover -v. Para o teste opcional no Chrome, use py -3 -B verificar_interface.py.
+
+ATUALIZAÇÃO DA ETAPA 7
+Encerre a versão anterior com Ctrl+C, guarde uma cópia protegida de central.sqlite3, execute Iniciar.bat e recarregue as abas abertas. A migração ocorre uma única vez na inicialização. Os avisos anteriores conservam o texto integral e recebem título genérico, categoria Informativo e horário da migração.
+
+NOTIFICAÇÕES E COMUNICADOS
+O sino mostra os cinco avisos mais recentes. Abra o título para ler o texto completo e registrar a leitura. A opção de marcar todas abrange todos os avisos ativos da conta, inclusive os que estão fora do filtro. Em Notificações, combine o filtro de leitura ou urgência com a categoria.
+
+Em Administração, preencha título, descrição, categoria e prioridade. A publicação em branco indica envio imediato. Use o horário do Piauí para agendamento e expiração. Avisos futuros ou expirados ficam disponíveis apenas para gestão. Editar um aviso preserva as leituras anteriores. Excluir apaga também os registros de leitura correspondentes.
+
+Fixe um comunicado para exibi-lo no início. O banner prioriza os avisos de maior prioridade e alterna a cada oito segundos. A rotação para durante a interação e começa pausada quando o navegador indica preferência por movimento reduzido.
+
+O catálogo, categorias e comunicados são comuns a todas as contas desta instalação. Tema, favoritos, ranking e histórico são individuais. O ranking considera os 100 cliques mais recentes.
+Apenas o administrador pode gerenciar o catálogo e criar servidores. A primeira conta deve ser criada pela pessoa responsável.
+
+Em Administração, use a exportação e a importação JSON. O formato 5 inclui os comunicados com metadados. A importação também aceita o formato 4 com avisos em texto simples. A importação substitui o catálogo, os comunicados e as preferências incluídas no JSON para a conta atual. O JSON não inclui usuários, senhas, histórico ou leituras. Para preservar tudo, encerre o servidor e faça uma cópia protegida de central.sqlite3, gerado ao iniciar. Não compartilhe esse arquivo.
+
+Acesso restrito a este computador. Use dados fictícios na apresentação. Não publique o servidor de demonstração na internet nem use credenciais institucionais. Os links externos exigem conexão. Para acesso por outros computadores, planeje implantação com a TI.

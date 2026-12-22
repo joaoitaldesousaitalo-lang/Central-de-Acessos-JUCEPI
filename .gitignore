@@ -1,0 +1,56 @@
+# Bases de dados e arquivos auxiliares
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.sqlite-*
+*.partial
+*.sha256
+backups/
+backup/
+# Configuração local e chaves
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+# Saídas e informações potencialmente pessoais
+Central-JUCEPI-*.json
+JUCEPI-*.csv
+JUCEPI-*.pdf
+JUCEPI-*.xlsx
+JUCEPI-*.png
+Agenda-JUCEPI-*.ics
+exportacoes/
+relatorios/
+*.log
+# Python e ambiente de desenvolvimento
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.vscode/
+Thumbs.db
+.DS_Store
+*.pyc
+*.db-wal
+*.db-shm
+*.sqlite3-wal
+*.sqlite3-shm
+logs/
+instance/
+exports/
+credenciais/
+*.dump
+*.backup
+*.zip
+*.bak
+*.pgpass
+pgpass.conf
+*.sql.gz
+*.env

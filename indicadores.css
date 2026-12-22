@@ -1,0 +1,67 @@
+#management{min-width:0;--mgShadow:0 4px 18px var(--shadow)}
+.mgHead>div,.mgTools>div{flex:1;min-width:215px}
+.mgHead h2{font-size:clamp(22px,2.2vw,32px);margin:4px 0}
+.mgHead small{letter-spacing:2px;color:var(--link);font-weight:700;font-size:12px}
+.mgFilters,#mgCards,#mgPlots{display:grid;gap:12px;margin:16px 0}
+.mgFilters{grid-template-columns:repeat(4,minmax(0,1fr));padding:16px}
+.mgFilters,.mgBox,.mgTile{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--mgShadow);min-width:0}
+.mgFilters label{padding:0;display:block;width:100%;max-width:none;background:none;color:var(--sub);font-size:13px;font-weight:600;min-width:0}
+.mgFilters select,.mgFilters input{display:block;width:100%;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);height:40px;padding:7px;border-radius:9px;margin-top:6px}
+.mgFilters input:focus{outline:2px solid var(--link)}
+.mgTools button,.mgBox button{font-size:13px;padding:8px 13px}
+#mgContext,#mgNote,#mgComparison{font-size:13px;color:var(--sub);line-height:1.55;overflow-wrap:anywhere}
+#mgStatus:empty{display:none}
+#mgCards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mgTile{padding:16px}
+.mgTile small{display:block;font-weight:600;font-size:13px}
+.mgTile b{display:block;font-size:27px;color:var(--heading);margin-top:6px;overflow-wrap:anywhere}
+.mgTile:first-child{background:linear-gradient(120deg,var(--navy),var(--medium));border-color:transparent}
+.mgTile:first-child :is(b,small){color:white}
+.mgTile:nth-child(2){grid-column:span 2;border-left:4px solid var(--gold)}
+.mgTile:nth-child(2) b{font-size:20px}
+#mgPlots{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mgBox{padding:18px;break-inside:avoid}
+.mgBox h3{margin:0 auto 0 0;font-size:17px}
+.mgBox figure{margin:10px 0 0;position:relative}
+.mgBox svg{width:100%;height:auto;display:block;overflow:visible}
+.mgBox svg [data-point]{cursor:pointer;transition:opacity .15s}
+.mgBox svg [data-point]:is(:hover,:focus){opacity:.7;outline:2px solid var(--link);outline-offset:1px}
+.mgBox figcaption{font-size:13px;color:var(--sub);min-height:23px;overflow-wrap:anywhere}
+.mgBox details{margin:6px 0 0;padding:9px 12px;font-size:13px}
+.mgEmpty{display:grid;place-content:center;text-align:center;color:var(--sub);background:var(--bg);border-radius:12px;min-height:160px;margin:14px 0 0;padding:16px;line-height:1.6}
+.mgScroll{overflow:auto}
+.mgBox details .mgScroll{max-height:240px}
+.mgBox table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+.mgBox th,.mgBox td{padding:12px 9px;border-bottom:1px solid var(--line)}
+.mgBox th{background:var(--hover);color:var(--heading);white-space:nowrap}
+.mgBox tr:hover{background:var(--hover)}
+#mgRank td:nth-child(n+4){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#mgRank td:nth-child(2){min-width:135px;font-weight:600}
+#mgComparison{margin:9px 0}
+#management.executive{box-sizing:border-box;position:fixed;inset:0;overflow:auto;background:var(--bg);z-index:50;padding:3vh 4vw}
+.executive :is(.mgFilters,.mgTools button,.mgHead button:not(#mgPresent),.mgBox button,details){display:none}
+.executive #mgPresent{position:fixed;right:4vw;top:3vh;z-index:2}
+@media(min-width:1400px){.executive #mgPlots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1150px){#mgCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){#mgPlots{grid-template-columns:100%}#mgCards,.mgFilters{grid-template-columns:repeat(2,minmax(0,1fr))}.mgTile:nth-child(2){grid-column:auto}.mgTile{padding:12px}.mgTools>div{flex-basis:100%}}
+@media(max-width:480px){.mgFilters{padding:10px}.mgBox{padding:12px}.mgTools{gap:5px}.mgTile:nth-child(2) b{font-size:16px}}
+@media print{
+ #mgStatus{display:none}
+ #mgTitle{outline:none}
+ body:has(#management:not([hidden])){background:white;color:black;--card:white;--ink:black;--heading:#002855;--sub:#345;--bg:white;--line:#ccd;--hover:#eaf3ff;color-scheme:light}
+ body:has(#management:not([hidden])) :is(.brand,aside,footer,button,.mgFilters,details,#syncState,figcaption){display:none!important}
+ body:has(#management:not([hidden])) main{display:block;width:100%}
+ #management.executive{position:static;overflow:visible;padding:0}
+ #mgPlots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mgCards{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mgTile,.mgBox{box-shadow:none;padding:8px;break-inside:avoid}
+ .mgTile:first-child{background:white;border-color:#ccd}
+ .mgTile:first-child :is(b,small){color:#002855}
+ .mgTile b{font-size:18px}
+ #mgRank{break-inside:auto}
+ .mgScroll{overflow:visible}
+ #mgRank table{font-size:10px}
+ #mgRank td,#mgRank th{padding:6px 3px;white-space:normal}
+ #mgRank td:nth-child(2){min-width:0}
+ #mgRank tr{break-inside:avoid}
+}
